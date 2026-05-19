@@ -12,9 +12,13 @@ from fastapi.staticfiles import StaticFiles
 app = FastAPI(title="Text Summarization APP", description="A simple text summarization app using T5 model", version="1.0")
 
 #load the model and tokenizer
-model = T5ForConditionalGeneration.from_pretrained("./saved_summary_model")
-tokenizer=T5Tokenizer.from_pretrained("./saved_summary_model")
+model = T5ForConditionalGeneration.from_pretrained(
+    "tny-pndy/text-summarizer"
+)
 
+tokenizer = T5Tokenizer.from_pretrained(
+    "tny-pndy/text-summarizer"
+)
 #device will use gpu if available
 
 if torch.backends.mps.is_available():
